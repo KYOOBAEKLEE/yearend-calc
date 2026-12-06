@@ -116,7 +116,7 @@ function calc(p) {
 if (typeof module !== 'undefined') module.exports = { calc: calc, wageDed: wageDed, taxRate: taxRate, wageCredit: wageCredit,
   cardDed: cardDed, insEstimate: insEstimate, withheldEstimate: withheldEstimate, KID_CREDIT: KID_CREDIT };
 
-// 자체검사: node yearend.js (손계산 값은 output/research/2026-12-07-연말정산계산기.md)
+// 자체검사: node yearend.js (손계산 값은 output/research/2026-12-06-연말정산계산기.md)
 if (typeof require !== 'undefined' && require.main === module) {
   var a = require('assert'), e = module.exports;
   [[500 * M, 350 * M], [1500 * M, 750 * M], [4500 * M, 1200 * M], [5000 * M, 1225 * M], [10000 * M, 1475 * M], [15000 * M, 1575 * M], [45000 * M, 2000 * M]]
