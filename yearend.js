@@ -150,5 +150,16 @@ if (typeof require !== 'undefined' && require.main === module) {
   var ins = e.insEstimate(g5);
   a.strictEqual(ins.pension, 197880 * 12); a.strictEqual(ins.employ, 37500 * 12);
   a.ok(e.withheldEstimate(g5, 1, 0) > 2000000 && e.withheldEstimate(g5, 1, 0) < 4000000);
+  // 본문 예시 5(빠뜨린 영수증): 손계산은 output/research/2026-12-23-연말정산-1월보강.md 7장
+  var c5 = { gross: 4200 * M, family: 1, credit: 1200 * M, debit: 600 * M, medSelf: 110 * M };
+  var miss = e.calc(c5), all = e.calc(Object.assign({}, c5, { medSelf: 150 * M, rent: 660 * M }));
+  a.deepStrictEqual([miss.wageDed, miss.card, miss.base, miss.tax, miss.wageCredit, miss.withheld], [11550000, 2025000, 22843800, 2166570, 668000, 1526640]);
+  a.strictEqual(miss.pension + miss.health + miss.employ, 4081200);
+  a.deepStrictEqual([miss.decided, miss.refund, all.decided, all.refund], [1498570, 30880, 340570, 1304680]);
+  a.strictEqual(all.refund - miss.refund, Math.round((1122000 + 36000) * 1.1));  // 월세 660만×17% + 의료비 (150만-126만)×15%
+  a.strictEqual(e.calc(Object.assign({}, c5, { medSelf: 180 * M, rent: 660 * M })).refund - all.refund, 49500); // 실손 미차감 과다공제
+  var html = require('fs').readFileSync(require('path').join(__dirname, 'index.html'), 'utf8');
+  ['1,498,570', '30,880', '340,570', '1,304,680', '1,273,800', '22,843,800', '2,166,570', '1,526,640', '4만 9,500']
+    .forEach(function (s) { a.ok(html.indexOf(s) >= 0, '본문 예시 5 숫자 ' + s); });
   console.log('yearend.js 자체검사 통과');
 }
